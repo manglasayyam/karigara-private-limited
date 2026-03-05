@@ -1,0 +1,156 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Fraunces Display Font ─── */
+@font-face {
+  font-family: "Fraunces";
+  src: url("/assets/fonts/Fraunces.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ─── Cabinet Grotesk Body Font ─── */
+@font-face {
+  font-family: "Cabinet Grotesk";
+  src: url("/assets/fonts/CabinetGrotesk.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* ─── Karigara Warm Teak & Gold Palette ─── */
+    /* Background: warm ivory cream */
+    --background: 0.97 0.012 82;
+    /* Foreground: deep teak brown */
+    --foreground: 0.22 0.04 55;
+
+    /* Card: soft warm white */
+    --card: 0.99 0.006 80;
+    --card-foreground: 0.22 0.04 55;
+
+    --popover: 0.99 0.006 80;
+    --popover-foreground: 0.22 0.04 55;
+
+    /* Primary: rich teak brown */
+    --primary: 0.32 0.06 55;
+    --primary-foreground: 0.97 0.012 82;
+
+    /* Secondary: warm sand */
+    --secondary: 0.92 0.022 75;
+    --secondary-foreground: 0.32 0.06 55;
+
+    /* Muted: light warm taupe */
+    --muted: 0.93 0.016 75;
+    --muted-foreground: 0.52 0.03 60;
+
+    /* Accent: golden amber */
+    --accent: 0.75 0.15 65;
+    --accent-foreground: 0.15 0.04 50;
+
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    /* Border: warm tan */
+    --border: 0.87 0.025 70;
+    --input: 0.87 0.025 70;
+    --ring: 0.75 0.15 65;
+
+    /* Chart colors */
+    --chart-1: 0.646 0.222 41.116;
+    --chart-2: 0.6 0.118 184.704;
+    --chart-3: 0.398 0.07 227.392;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+
+    /* Sidebar */
+    --sidebar: 0.99 0.006 80;
+    --sidebar-foreground: 0.22 0.04 55;
+    --sidebar-primary: 0.32 0.06 55;
+    --sidebar-primary-foreground: 0.97 0.012 82;
+    --sidebar-accent: 0.92 0.022 75;
+    --sidebar-accent-foreground: 0.32 0.06 55;
+    --sidebar-border: 0.87 0.025 70;
+    --sidebar-ring: 0.75 0.15 65;
+
+    /* Custom Brand Tokens */
+    --gold: 0.78 0.17 72;
+    --gold-dark: 0.60 0.14 65;
+    --teak: 0.35 0.07 52;
+    --teak-light: 0.55 0.06 58;
+    --cream: 0.97 0.012 82;
+    --cream-dark: 0.91 0.022 75;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Cabinet Grotesk", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5 {
+    font-family: "Fraunces", serif;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: "Fraunces", serif;
+  }
+
+  .font-body {
+    font-family: "Cabinet Grotesk", sans-serif;
+  }
+
+  .text-gold {
+    color: oklch(var(--gold));
+  }
+
+  .text-teak {
+    color: oklch(var(--teak));
+  }
+
+  .bg-teak {
+    background-color: oklch(var(--teak));
+  }
+
+  .bg-gold {
+    background-color: oklch(var(--gold));
+  }
+
+  .bg-cream {
+    background-color: oklch(var(--cream));
+  }
+
+  .border-gold {
+    border-color: oklch(var(--gold));
+  }
+
+  .grain-overlay {
+    position: relative;
+  }
+
+  .grain-overlay::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1;
+    border-radius: inherit;
+  }
+}
